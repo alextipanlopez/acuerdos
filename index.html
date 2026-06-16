@@ -193,16 +193,86 @@
 
     em { font-style: italic; }
 
-    .fill {
+    input.fill,
+    textarea.fill {
       display: inline-block;
       min-width: 8rem;
+      max-width: 100%;
+      border: none;
       border-bottom: 1px dashed var(--text-muted);
       background: var(--fill);
-      padding: 0 0.35rem;
+      padding: 0.2rem 0.35rem;
       border-radius: 2px;
+      font: inherit;
+      color: inherit;
+      line-height: 1.4;
+      transition: border-color 0.15s, background 0.15s;
     }
 
-    .fill-wide { min-width: 14rem; }
+    input.fill:hover,
+    textarea.fill:hover,
+    input.fill:focus,
+    textarea.fill:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    input.fill-wide,
+    textarea.fill-wide { min-width: 14rem; width: 100%; }
+
+    input.fill-time { min-width: 4.5rem; max-width: 6rem; text-align: center; }
+
+    td input.fill,
+    td textarea.fill { width: 100%; min-width: 0; }
+
+    textarea.fill {
+      resize: vertical;
+      min-height: 2.5rem;
+      vertical-align: top;
+    }
+
+    .save-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .save-bar .status { color: var(--text-muted); flex: 1; min-width: 10rem; }
+
+    .save-bar button {
+      font: inherit;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .save-bar button:hover { border-color: var(--accent); color: var(--accent); }
+
+    .save-bar button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .dearman-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .dearman-list li { margin: 1rem 0; }
 
     table {
       width: 100%;
@@ -318,7 +388,8 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .fill { border-bottom-style: solid; }
+      input.fill, textarea.fill { border-bottom-style: solid; }
+      .save-bar { display: none; }
     }
   </style>
 </head>
@@ -344,15 +415,23 @@
     </nav>
 
     <main>
+      <div class="save-bar" role="toolbar" aria-label="Guardado del documento">
+        <span class="status" id="save-status">Los cambios se guardan automáticamente en este navegador.</span>
+        <button type="button" id="btn-export">Exportar JSON</button>
+        <button type="button" id="btn-import">Importar JSON</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button type="button" id="btn-clear" class="primary">Borrar todo</button>
+      </div>
+
       <header class="hero" id="inicio">
         <h1>Acuerdos de pareja</h1>
         <p class="subtitle">Documento de reconciliación consciente</p>
 
         <table>
           <tbody>
-            <tr><th>Fecha de redacción</th><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><th>Fecha de redacción</th><td><input type="text" class="fill fill-wide" /></td></tr>
             <tr><th>Fase actual</th><td>Exploración (conversación con reglas)</td></tr>
-            <tr><th>Próxima revisión</th><td><span class="fill fill-wide">&nbsp;</span> (4 semanas después de firmar)</td></tr>
+            <tr><th>Próxima revisión</th><td><input type="text" class="fill fill-wide" /> (4 semanas después de firmar)</td></tr>
           </tbody>
         </table>
 
@@ -362,8 +441,8 @@
             <tr><th></th><th>Ella</th><th>Él</th></tr>
           </thead>
           <tbody>
-            <tr><th>Nombre</th><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><th>Firma / fecha</th><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><th>Nombre</th><td><input type="text" class="fill fill-wide" /></td><td><input type="text" class="fill fill-wide" /></td></tr>
+            <tr><th>Firma / fecha</th><td><input type="text" class="fill fill-wide" /></td><td><input type="text" class="fill fill-wide" /></td></tr>
           </tbody>
         </table>
 
@@ -438,7 +517,7 @@
 
         <h3>2.1 Reglas durante discusiones normales (fuera de crisis)</h3>
         <ol>
-          <li><strong>Sin gritos.</strong> Si alguien grita → pausa obligatoria de 20–30 minutos, separados, con hora de retorno acordada: <span class="fill">___:___</span>.</li>
+          <li><strong>Sin gritos.</strong> Si alguien grita → pausa obligatoria de 20–30 minutos, separados, con hora de retorno acordada: <input type="text" class="fill fill-time" placeholder="HH:MM" maxlength="5" />.</li>
           <li><strong>Un tema a la vez.</strong> No mezclar temas (ej. mensajes no contestados + intimidad + tiempo en la misma discusión).</li>
           <li><strong>Validación obligatoria</strong> (mínimo 30 segundos): <em>“Entiendo que te sientas ___ cuando pasa ___.”</em> — antes de dar la propia versión.</li>
           <li><strong>No reclamos largos por chat de noche.</strong> Acordado: <em>“Esto lo hablamos en persona / videollamada.”</em></li>
@@ -474,9 +553,9 @@
           <li><input type="checkbox" id="s1"><label for="s1">Llanto incontrolable + insultos o gritos sostenidos</label></li>
           <li><input type="checkbox" id="s2"><label for="s2">Mensajes repetidos de “ya no me quieres” / “me vas a dejar”</label></li>
           <li><input type="checkbox" id="s3"><label for="s3">Amenazas de autolesión o de daño</label></li>
-          <li><input type="checkbox" id="s4"><label for="s4">Aislamiento súbito sin responder por más de <span class="fill">&nbsp;</span> horas (fuera de lo acordado)</label></li>
+          <li><input type="checkbox" id="s4"><label for="s4">Aislamiento súbito sin responder por más de <input type="text" class="fill" /> horas (fuera de lo acordado)</label></li>
           <li><input type="checkbox" id="s5"><label for="s5">Autolesión o conductas de riesgo</label></li>
-          <li><input type="checkbox" id="s6"><label for="s6">Otra: <span class="fill fill-wide">&nbsp;</span></label></li>
+          <li><input type="checkbox" id="s6"><label for="s6">Otra: <input type="text" class="fill fill-wide" /></label></li>
         </ul>
 
         <h3>3.2 Contactos de emergencia</h3>
@@ -485,10 +564,10 @@
             <tr><th>Rol</th><th>Nombre</th><th>Teléfono</th><th>Horario / notas</th></tr>
           </thead>
           <tbody>
-            <tr><td>Terapeuta de ella</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
-            <tr><td>Psiquiatra de ella</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
-            <tr><td>Persona de confianza (ella elige)</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
-            <tr><td>Persona de confianza (él)</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td>Terapeuta de ella</td><td><input type="text" class="fill fill-wide" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td></tr>
+            <tr><td>Psiquiatra de ella</td><td><input type="text" class="fill fill-wide" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td></tr>
+            <tr><td>Persona de confianza (ella elige)</td><td><input type="text" class="fill fill-wide" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td></tr>
+            <tr><td>Persona de confianza (él)</td><td><input type="text" class="fill fill-wide" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td></tr>
           </tbody>
         </table>
 
@@ -533,14 +612,14 @@
             <tr><th>Concepto</th><th>Acordado</th><th>Día / hora tentativa</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Tiempo de calidad juntos</strong> (2–3 bloques de 3–4 h, sin pantallas)</td><td><span class="fill">&nbsp;</span> bloques de <span class="fill">&nbsp;</span> h</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><td><strong>Check-in diario</strong> (10–15 min: llamada o mensaje buenos días/noches)</td><td>Hora preferida: <span class="fill">___:___</span></td><td>Todos los días</td></tr>
-            <tr><td><strong>Tiempo estudio</strong></td><td><span class="fill">&nbsp;</span> h por semana</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><td><strong>Moto</strong></td><td><span class="fill">&nbsp;</span> por semana</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><td><strong>Futbol</strong></td><td><span class="fill">&nbsp;</span> por semana</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><td><strong>Actividad compartida</strong> (restaurant / bailar / sorpresa)</td><td><span class="fill">&nbsp;</span> por semana</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><td><strong>Ejercicio compartido</strong> (box / correr / montaña)</td><td><span class="fill">&nbsp;</span> por semana</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><td><strong>Escapada juntos</strong> (viaje largo)</td><td><span class="fill">&nbsp;</span> por mes</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Tiempo de calidad juntos</strong> (2–3 bloques de 3–4 h, sin pantallas)</td><td><input type="text" class="fill" /> bloques de <input type="text" class="fill" /> h</td><td><input type="text" class="fill fill-wide" /></td></tr>
+            <tr><td><strong>Check-in diario</strong> (10–15 min: llamada o mensaje buenos días/noches)</td><td>Hora preferida: <input type="text" class="fill fill-time" placeholder="HH:MM" maxlength="5" /></td><td>Todos los días</td></tr>
+            <tr><td><strong>Tiempo estudio</strong></td><td><input type="text" class="fill" /> h por semana</td><td><input type="text" class="fill fill-wide" /></td></tr>
+            <tr><td><strong>Moto</strong></td><td><input type="text" class="fill" /> por semana</td><td><input type="text" class="fill fill-wide" /></td></tr>
+            <tr><td><strong>Futbol</strong></td><td><input type="text" class="fill" /> por semana</td><td><input type="text" class="fill fill-wide" /></td></tr>
+            <tr><td><strong>Actividad compartida</strong> (restaurant / bailar / sorpresa)</td><td><input type="text" class="fill" /> por semana</td><td><input type="text" class="fill fill-wide" /></td></tr>
+            <tr><td><strong>Ejercicio compartido</strong> (box / correr / montaña)</td><td><input type="text" class="fill" /> por semana</td><td><input type="text" class="fill fill-wide" /></td></tr>
+            <tr><td><strong>Escapada juntos</strong> (viaje largo)</td><td><input type="text" class="fill" /> por mes</td><td><input type="text" class="fill fill-wide" /></td></tr>
           </tbody>
         </table>
 
@@ -550,11 +629,11 @@
             <tr><th>Concepto</th><th>Acordado</th><th>Fecha tentativa</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Escapada juntos</strong> (montaña, naturaleza)</td><td>1</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><td><strong>Viaje largo en moto</strong></td><td>1 (avisar con 1–2 semanas)</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><td><strong>Revisión de acuerdos</strong> (30–45 min)</td><td>1</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><td><strong>Actividad “ella elige”</strong></td><td>1</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><td><strong>Actividad “él elige”</strong></td><td>1</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Escapada juntos</strong> (montaña, naturaleza)</td><td>1</td><td><input type="text" class="fill fill-wide" /></td></tr>
+            <tr><td><strong>Viaje largo en moto</strong></td><td>1 (avisar con 1–2 semanas)</td><td><input type="text" class="fill fill-wide" /></td></tr>
+            <tr><td><strong>Revisión de acuerdos</strong> (30–45 min)</td><td>1</td><td><input type="text" class="fill fill-wide" /></td></tr>
+            <tr><td><strong>Actividad “ella elige”</strong></td><td>1</td><td><input type="text" class="fill fill-wide" /></td></tr>
+            <tr><td><strong>Actividad “él elige”</strong></td><td>1</td><td><input type="text" class="fill fill-wide" /></td></tr>
           </tbody>
         </table>
 
@@ -564,15 +643,15 @@
             <tr><th>Viaje</th><th>Fecha</th><th>Regreso estimado</th><th>Contacto acordado</th></tr>
           </thead>
           <tbody>
-            <tr><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td>ej. 2 mensajes/día + llamada nocturna</td></tr>
-            <tr><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><input type="text" class="fill fill-wide" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td>ej. 2 mensajes/día + llamada nocturna</td></tr>
+            <tr><td><input type="text" class="fill fill-wide" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill fill-wide" /></td></tr>
           </tbody>
         </table>
         <p><strong>Contacto acordado por defecto durante viajes:</strong></p>
         <ul class="checklist">
           <li><input type="checkbox" id="c1"><label for="c1">2 mensajes al día (mañana y noche)</label></li>
           <li><input type="checkbox" id="c2"><label for="c2">1 llamada nocturna</label></li>
-          <li><input type="checkbox" id="c3"><label for="c3">Otro: <span class="fill fill-wide">&nbsp;</span></label></li>
+          <li><input type="checkbox" id="c3"><label for="c3">Otro: <input type="text" class="fill fill-wide" /></label></li>
         </ul>
 
         <h3>4.4 Reglas de tiempo solo</h3>
@@ -589,13 +668,13 @@
             <tr><th>Día</th><th>Bloque juntos</th><th>Bloque solos</th><th>Check-in</th><th>Notas</th></tr>
           </thead>
           <tbody>
-            <tr><td>Lunes</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
-            <tr><td>Martes</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
-            <tr><td>Miércoles</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
-            <tr><td>Jueves</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
-            <tr><td>Viernes</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
-            <tr><td>Sábado</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
-            <tr><td>Domingo</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td>Lunes</td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td></tr>
+            <tr><td>Martes</td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td></tr>
+            <tr><td>Miércoles</td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td></tr>
+            <tr><td>Jueves</td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td></tr>
+            <tr><td>Viernes</td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td></tr>
+            <tr><td>Sábado</td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td></tr>
+            <tr><td>Domingo</td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td></tr>
           </tbody>
         </table>
       </section>
@@ -610,31 +689,31 @@
             <tr><th>Pregunta</th><th>Ella</th><th>Él</th></tr>
           </thead>
           <tbody>
-            <tr><td>¿Cómo sientes la atracción física hoy (1–10)?</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
-            <tr><td>¿La medicación afecta tu deseo/libido? (consultar con psiquiatra)</td><td>Sí / No / No sé</td><td>N/A</td></tr>
-            <tr><td>¿Hubo presión, rechazo o culpa alrededor del sexo?</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><td>¿Qué te hace sentir deseado/a?</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
-            <tr><td>¿Qué te hace sentir presión?</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td>¿Cómo sientes la atracción física hoy (1–10)?</td><td><input type="text" class="fill" /></td><td><input type="text" class="fill" /></td></tr>
+            <tr><td>¿La medicación afecta tu deseo/libido? (consultar con psiquiatra)</td><td><input type="text" class="fill" placeholder="Sí / No / No sé" /></td><td>N/A</td></tr>
+            <tr><td>¿Hubo presión, rechazo o culpa alrededor del sexo?</td><td><textarea class="fill fill-wide" rows="2"></textarea></td><td><textarea class="fill fill-wide" rows="2"></textarea></td></tr>
+            <tr><td>¿Qué te hace sentir deseado/a?</td><td><textarea class="fill fill-wide" rows="2"></textarea></td><td><textarea class="fill fill-wide" rows="2"></textarea></td></tr>
+            <tr><td>¿Qué te hace sentir presión?</td><td><textarea class="fill fill-wide" rows="2"></textarea></td><td><textarea class="fill fill-wide" rows="2"></textarea></td></tr>
           </tbody>
         </table>
 
-        <h3>5.2 Acuerdo sexual explícito</h3>
+        <h3>5.2 Acuerdo sexual explícito (Es necesario???)</h3>
         <table>
           <thead>
             <tr><th>Tema</th><th>Acuerdo</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Frecuencia deseada</strong> (rango realista, revisable)</td><td><span class="fill">&nbsp;</span> a <span class="fill">&nbsp;</span> veces por semana</td></tr>
+            <tr><td><strong>Frecuencia deseada</strong> (rango realista, revisable)</td><td><input type="text" class="fill" /> a <input type="text" class="fill" /> veces por semana</td></tr>
             <tr><td><strong>Iniciativa</strong></td><td>
               <ul class="checklist" style="margin:0">
                 <li><input type="checkbox" id="i1"><label for="i1">Alternamos</label></li>
-                <li><input type="checkbox" id="i2"><label for="i2">Señal acordada: <span class="fill fill-wide">&nbsp;</span></label></li>
+                <li><input type="checkbox" id="i2"><label for="i2">Señal acordada: <input type="text" class="fill fill-wide" /></label></li>
               </ul>
             </td></tr>
-            <tr><td><strong>Cuando uno dice “hoy no”</strong></td><td>Sin interrogatorio. Alternativa de conexión: <span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Cuando uno dice “hoy no”</strong></td><td>Sin interrogatorio. Alternativa de conexión: <input type="text" class="fill fill-wide" /></td></tr>
             <tr><td><strong>Presión</strong></td><td>Cero comentarios de rechazo en el momento (“me haces sentir feo/a”). Eso se habla otro día, con calma.</td></tr>
             <tr><td><strong>Contexto</strong></td><td>No usar la intimidad para resolver conflictos pendientes.</td></tr>
-            <tr><td><strong>Revisión</strong></td><td>Revisar en <span class="fill">&nbsp;</span> semanas</td></tr>
+            <tr><td><strong>Revisión</strong></td><td>Revisar en <input type="text" class="fill" /> semanas</td></tr>
           </tbody>
         </table>
 
@@ -653,8 +732,8 @@
         <ul>
           <li>Box</li>
           <li>Correr</li>
-          <li>Montaña / naturaleza / neblina</li>
-          <li>Otra: <span class="fill fill-wide">&nbsp;</span></li>
+          <li>Montaña / naturaleza</li>
+          <li>Otra: <input type="text" class="fill fill-wide" /></li>
         </ul>
 
         <h3>6.2 Zona de diferencia (no forzar)</h3>
@@ -667,7 +746,7 @@
               <ul class="checklist" style="margin:0">
                 <li><input type="checkbox" id="z1"><label for="z1">Alternamos sin burla</label></li>
                 <li><input type="checkbox" id="z2"><label for="z2">Tiempo separado</label></li>
-                <li><input type="checkbox" id="z3"><label for="z3">Otro: <span class="fill fill-wide">&nbsp;</span></label></li>
+                <li><input type="checkbox" id="z3"><label for="z3">Otro: <input type="text" class="fill fill-wide" /></label></li>
               </ul>
             </td></tr>
             <tr><td><strong>Intereses opuestos</strong> (ciencia ficción vs románticas; moto solitaria vs no estar sola)</td><td>Curiosidad ligera, no conversión mutua.</td></tr>
@@ -678,8 +757,7 @@
       <section id="sec-7">
         <h2>7. Control y autonomía</h2>
         <ol>
-          <li><strong>No rastreo</strong> de ubicación salvo emergencia real acordada.</li>
-          <li><strong>Ventana de respuesta</strong> en horario laboral: responder en menos de <span class="fill">&nbsp;</span> horas (si no está en reunión/moto/estudio).</li>
+          <li><strong>Ventana de respuesta</strong> en horario laboral: responder en menos de <input type="text" class="fill" /> horas (si no está en reunión/moto/estudio).</li>
           <li><strong>Planes individuales:</strong> cada uno puede tener planes sin el otro. Requiere <strong>comunicación</strong>, no <strong>permiso</strong>.</li>
           <li>Si ella siente ansiedad cuando él tiene planes → ella usa habilidades (terapia); él mantiene el límite con calidez.</li>
           <li>Si él siente control → señalar en el momento con DEAR MAN, no acumular.</li>
@@ -693,11 +771,11 @@
             <tr><th>Fase</th><th>Duración sugerida</th><th>Criterios para avanzar</th><th>Estado</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>1. Conversación con reglas</strong></td><td>4–8 semanas</td><td>Protocolo de crisis escrito; 0 crisis graves; sin gritos</td><td><input type="checkbox"> En curso</td></tr>
-            <tr><td><strong>2. Citas estructuradas</strong></td><td>2–3 meses</td><td>Mínimos cumplidos; 1 revisión; confianza básica</td><td><input type="checkbox"> Pendiente</td></tr>
-            <tr><td><strong>3. Intimidad acordada</strong></td><td>Cuando ambos digan sí</td><td>Conversación honesta; frecuencia y límites claros</td><td><input type="checkbox"> Pendiente</td></tr>
-            <tr><td><strong>4. Oficializar relación</strong></td><td>Tras fase 3 estable</td><td>Acuerdos funcionando 6–8 semanas</td><td><input type="checkbox"> Pendiente</td></tr>
-            <tr><td><strong>5. Convivencia</strong> (opcional)</td><td>Solo si fases anteriores sólidas</td><td>Terapia de pareja activa; plan de convivencia</td><td><input type="checkbox"> Pendiente</td></tr>
+            <tr><td><strong>1. Conversación con reglas</strong></td><td>4–8 semanas</td><td>Protocolo de crisis escrito; 0 crisis graves; sin gritos</td><td><input type="checkbox" id="f1"> <label for="f1">En curso</label></td></tr>
+            <tr><td><strong>2. Citas estructuradas</strong></td><td>2–3 meses</td><td>Mínimos cumplidos; 1 revisión; confianza básica</td><td><input type="checkbox" id="f2"> <label for="f2">Pendiente</label></td></tr>
+            <tr><td><strong>3. Intimidad acordada</strong></td><td>Cuando ambos digan sí</td><td>Conversación honesta; frecuencia y límites claros</td><td><input type="checkbox" id="f3"> <label for="f3">Pendiente</label></td></tr>
+            <tr><td><strong>4. Oficializar relación</strong></td><td>Tras fase 3 estable</td><td>Acuerdos funcionando 6–8 semanas</td><td><input type="checkbox" id="f4"> <label for="f4">Pendiente</label></td></tr>
+            <tr><td><strong>5. Convivencia</strong> (opcional)</td><td>Solo si fases anteriores sólidas</td><td>Terapia de pareja activa; plan de convivencia</td><td><input type="checkbox" id="f5"> <label for="f5">Pendiente</label></td></tr>
           </tbody>
         </table>
         <p><strong>Regla de oro:</strong> cualquiera puede decir <em>“Necesito frenar una fase”</em> sin culpa.</p>
@@ -709,8 +787,8 @@
           <li><input type="checkbox" id="t1"><label for="t1">Terapia individual continua (ambos)</label></li>
           <li><input type="checkbox" id="t2"><label for="t2">Terapia de pareja iniciada antes de convivir</label></li>
         </ul>
-        <p>Nombre del terapeuta de pareja: <span class="fill fill-wide">&nbsp;</span></p>
-        <p>Frecuencia: <span class="fill fill-wide">&nbsp;</span></p>
+        <p>Nombre del terapeuta de pareja: <input type="text" class="fill fill-wide" /></p>
+        <p>Frecuencia: <input type="text" class="fill fill-wide" /></p>
       </section>
 
       <section id="sec-10">
@@ -720,23 +798,23 @@
             <tr><th>Fecha</th><th>¿Qué funcionó?</th><th>¿Qué ajustar?</th><th>Firmas</th></tr>
           </thead>
           <tbody>
-            <tr><td><span class="fill">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
-            <tr><td><span class="fill">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
-            <tr><td><span class="fill">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td><input type="text" class="fill" /></td><td><textarea class="fill fill-wide" rows="2"></textarea></td><td><textarea class="fill fill-wide" rows="2"></textarea></td><td><input type="text" class="fill" /></td></tr>
+            <tr><td><input type="text" class="fill" /></td><td><textarea class="fill fill-wide" rows="2"></textarea></td><td><textarea class="fill fill-wide" rows="2"></textarea></td><td><input type="text" class="fill" /></td></tr>
+            <tr><td><input type="text" class="fill" /></td><td><textarea class="fill fill-wide" rows="2"></textarea></td><td><textarea class="fill fill-wide" rows="2"></textarea></td><td><input type="text" class="fill" /></td></tr>
           </tbody>
         </table>
-        <p><strong>Próxima revisión obligatoria:</strong> <span class="fill fill-wide">&nbsp;</span></p>
+        <p><strong>Próxima revisión obligatoria:</strong> <input type="text" class="fill fill-wide" /></p>
       </section>
 
       <section id="anexo-a">
         <h2>Anexo A — Plantilla DEAR MAN</h2>
-        <p><strong>Para:</strong> <span class="fill fill-wide">&nbsp;</span></p>
-        <p><strong>Tema:</strong> <span class="fill fill-wide">&nbsp;</span></p>
-        <ul>
-          <li><strong>D</strong>escribe (hecho sin juicio): <span class="fill fill-wide">&nbsp;</span></li>
-          <li><strong>E</strong>xpresa (cómo te afecta): <span class="fill fill-wide">&nbsp;</span></li>
-          <li><strong>A</strong>firma (lo que necesitas): <span class="fill fill-wide">&nbsp;</span></li>
-          <li><strong>R</strong>efuerza (por qué ayuda a la relación): <span class="fill fill-wide">&nbsp;</span></li>
+        <p><strong>Para:</strong> <input type="text" class="fill fill-wide" /></p>
+        <p><strong>Tema:</strong> <input type="text" class="fill fill-wide" /></p>
+        <ul class="dearman-list">
+          <li><strong>D</strong>escribe (hecho sin juicio):<br><textarea class="fill fill-wide" rows="2"></textarea></li>
+          <li><strong>E</strong>xpresa (cómo te afecta):<br><textarea class="fill fill-wide" rows="2"></textarea></li>
+          <li><strong>A</strong>firma (lo que necesitas):<br><textarea class="fill fill-wide" rows="2"></textarea></li>
+          <li><strong>R</strong>efuerza (por qué ayuda a la relación):<br><textarea class="fill fill-wide" rows="2"></textarea></li>
         </ul>
       </section>
 
@@ -750,9 +828,124 @@
       </section>
 
       <footer>
-        <p>Documento de acuerdo mutuo revisable y con supervisión de Bruno.</p>
+        <p>Documento de acuerdo mutuo revisable con supervisión permanente de Bruno.</p>
       </footer>
     </main>
   </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'acuerdos-pareja-form-v1';
+      const statusEl = document.getElementById('save-status');
+      let saveTimer;
+
+      function getFields() {
+        return Array.from(document.querySelectorAll('input.fill, textarea.fill, input[type="checkbox"]'));
+      }
+
+      function assignIds() {
+        let n = 0;
+        getFields().forEach(function (el) {
+          if (!el.id) el.id = 'field-' + (++n);
+        });
+      }
+
+      function collectData() {
+        const data = {};
+        getFields().forEach(function (el) {
+          if (el.type === 'checkbox') {
+            data[el.id] = el.checked;
+          } else {
+            data[el.id] = el.value;
+          }
+        });
+        return data;
+      }
+
+      function applyData(data) {
+        if (!data) return;
+        getFields().forEach(function (el) {
+          if (!(el.id in data)) return;
+          if (el.type === 'checkbox') {
+            el.checked = !!data[el.id];
+          } else {
+            el.value = data[el.id];
+          }
+        });
+      }
+
+      function setStatus(msg) {
+        if (statusEl) statusEl.textContent = msg;
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+          const now = new Date().toLocaleString('es-EC');
+          setStatus('Guardado automáticamente — ' + now);
+        } catch (e) {
+          setStatus('No se pudo guardar en este navegador.');
+        }
+      }
+
+      function scheduleSave() {
+        clearTimeout(saveTimer);
+        setStatus('Guardando…');
+        saveTimer = setTimeout(save, 400);
+      }
+
+      function exportJson() {
+        const blob = new Blob([JSON.stringify(collectData(), null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'acuerdos-pareja-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        setStatus('Archivo JSON exportado.');
+      }
+
+      function importJson(file) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            applyData(JSON.parse(reader.result));
+            save();
+            setStatus('Datos importados correctamente.');
+          } catch (e) {
+            setStatus('El archivo JSON no es válido.');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function clearAll() {
+        if (!confirm('¿Borrar todos los campos guardados en este navegador?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        getFields().forEach(function (el) {
+          if (el.type === 'checkbox') el.checked = false;
+          else el.value = '';
+        });
+        setStatus('Campos borrados.');
+      }
+
+      assignIds();
+      applyData(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'));
+      save();
+
+      document.addEventListener('input', function (e) {
+        if (e.target.matches('input.fill, textarea.fill, input[type="checkbox"]')) scheduleSave();
+      });
+
+      document.getElementById('btn-export').addEventListener('click', exportJson);
+      document.getElementById('btn-import').addEventListener('click', function () {
+        document.getElementById('import-file').click();
+      });
+      document.getElementById('import-file').addEventListener('change', function (e) {
+        if (e.target.files[0]) importJson(e.target.files[0]);
+        e.target.value = '';
+      });
+      document.getElementById('btn-clear').addEventListener('click', clearAll);
+    })();
+  </script>
 </body>
 </html>
