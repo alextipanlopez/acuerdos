@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acuerdos de pareja — Documento de reconciliación consciente">
+  <title>Acuerdos de pareja</title>
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #5c5c5c;
+      --accent: #2d5a4a;
+      --accent-light: #e8f0ed;
+      --border: #e2ddd6;
+      --quote-bg: #f4f1ec;
+      --crisis: #8b3a3a;
+      --crisis-bg: #fdf2f2;
+      --fill: #f0ebe3;
+      --shadow: 0 1px 3px rgba(0,0,0,.06);
+      --radius: 8px;
+      --max-width: 52rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141414;
+        --surface: #1e1e1e;
+        --text: #ececec;
+        --text-muted: #a0a0a0;
+        --accent: #6db89a;
+        --accent-light: #1a2e26;
+        --border: #333;
+        --quote-bg: #252525;
+        --crisis: #e88;
+        --crisis-bg: #2a1a1a;
+        --fill: #2a2a2a;
+        --shadow: 0 1px 3px rgba(0,0,0,.3);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: calc(var(--max-width) + 16rem);
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .layout {
+        grid-template-columns: 14rem 1fr;
+        padding: 2rem;
+      }
+    }
+
+    nav.toc {
+      position: sticky;
+      top: 1.5rem;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow);
+      font-size: 0.85rem;
+    }
+
+    nav.toc h2 {
+      margin: 0 0 0.75rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    nav.toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav.toc li { margin: 0.35rem 0; }
+
+    nav.toc a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav.toc a:hover { text-decoration: underline; }
+
+    @media (max-width: 959px) {
+      nav.toc {
+        position: static;
+        max-height: 12rem;
+        overflow-y: auto;
+      }
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 2.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    header.hero .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin: 0 0 1.5rem;
+    }
+
+    .disclaimer {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-top: 1rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    section.crisis {
+      border-color: var(--crisis);
+      background: linear-gradient(to bottom, var(--crisis-bg), var(--surface) 4rem);
+    }
+
+    h2 {
+      margin: 0 0 1.25rem;
+      font-size: 1.35rem;
+      color: var(--accent);
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      margin: 1.5rem 0 0.75rem;
+      font-size: 1.05rem;
+    }
+
+    h3:first-child { margin-top: 0; }
+
+    p { margin: 0.75rem 0; }
+
+    ul, ol {
+      margin: 0.75rem 0;
+      padding-left: 1.4rem;
+    }
+
+    li { margin: 0.4rem 0; }
+
+    li ul { margin: 0.25rem 0; }
+
+    strong { font-weight: 600; }
+
+    em { font-style: italic; }
+
+    .fill {
+      display: inline-block;
+      min-width: 8rem;
+      border-bottom: 1px dashed var(--text-muted);
+      background: var(--fill);
+      padding: 0 0.35rem;
+      border-radius: 2px;
+    }
+
+    .fill-wide { min-width: 14rem; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin: 1rem 0;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--accent-light);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td { background: var(--bg); }
+
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.85rem 1.15rem;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-style: italic;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin: 0.5rem 0;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 0.35rem;
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .steps > li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 2.5rem;
+      margin: 1rem 0;
+    }
+
+    .steps > li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1.75rem;
+      height: 1.75rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    section.crisis .badge {
+      background: var(--crisis-bg);
+      color: var(--crisis);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 2rem 1rem;
+    }
+
+    @media print {
+      body { background: #fff; }
+      nav.toc { display: none; }
+      .layout { display: block; max-width: 100%; padding: 0; }
+      section, header.hero {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .fill { border-bottom-style: solid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav class="toc" aria-label="Tabla de contenidos">
+      <h2>Contenido</h2>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#sec-1">1. Principios</a></li>
+        <li><a href="#sec-2">2. Conflicto</a></li>
+        <li><a href="#sec-3">3. Crisis</a></li>
+        <li><a href="#sec-4">4. Tiempo</a></li>
+        <li><a href="#sec-5">5. Intimidad</a></li>
+        <li><a href="#sec-6">6. Diferencias</a></li>
+        <li><a href="#sec-7">7. Autonomía</a></li>
+        <li><a href="#sec-8">8. Fases</a></li>
+        <li><a href="#sec-9">9. Terapia</a></li>
+        <li><a href="#sec-10">10. Revisión</a></li>
+        <li><a href="#anexo-a">Anexo A</a></li>
+        <li><a href="#anexo-b">Anexo B</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <header class="hero" id="inicio">
+        <h1>Acuerdos de pareja</h1>
+        <p class="subtitle">Documento de reconciliación consciente</p>
+
+        <table>
+          <tbody>
+            <tr><th>Fecha de redacción</th><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><th>Fase actual</th><td>Exploración (conversación con reglas)</td></tr>
+            <tr><th>Próxima revisión</th><td><span class="fill fill-wide">&nbsp;</span> (4 semanas después de firmar)</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Participantes</h3>
+        <table>
+          <thead>
+            <tr><th></th><th>Ella</th><th>Él</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Nombre</th><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><th>Firma / fecha</th><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+          </tbody>
+        </table>
+
+        <p class="disclaimer">Este documento no reemplaza tratamiento psicológico ni psiquiátrico. Es un acuerdo mutuo revisable, no un contrato permanente. Cualquiera puede pedir pausar o ajustar una fase sin culpa.</p>
+      </header>
+
+      <section id="sec-1">
+        <h2>1. Nuestros principios fundamentales</h2>
+
+        <h3>1.1 Compromisos base</h3>
+        <ol>
+          <li><strong>Amor ≠ disponibilidad 24/7</strong>
+            <ul>
+              <li>Para ella: su ausencia planificada no es rechazo ni abandono.</li>
+              <li>Para él: su presencia no significa renunciar a su identidad, espacio ni tiempo propio.</li>
+            </ul>
+          </li>
+          <li><strong>Crisis ≠ conversación de pareja</strong>
+            <ul>
+              <li>En crisis se activa el protocolo (sección 3). No se discute la relación, culpas ni ruptura en ese momento.</li>
+            </ul>
+          </li>
+          <li><strong>Voluntad explícita</strong>
+            <ul>
+              <li>Ella puede pedir más contacto; él puede decir no sin castigo ni silencio punitivo.</li>
+              <li>Él puede ofrecer más contacto; ella puede pedir sin exigir ni controlar.</li>
+            </ul>
+          </li>
+          <li><strong>Revisión, no permanencia</strong>
+            <ul>
+              <li>Los acuerdos se revisan cada 4–6 semanas. Si algo no funciona, se ajusta sin culpa.</li>
+            </ul>
+          </li>
+          <li><strong>Construir relación nueva</strong>
+            <ul>
+              <li>No volver “como antes”. Los 5 años previos son referencia, no modelo automático.</li>
+            </ul>
+          </li>
+          <li><strong>Tratamiento individual continuo</strong>
+            <ul>
+              <li>Ambos mantienen terapia individual durante toda la fase de exploración y reconciliación.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3>1.2 Frases ancla (usar en conflictos leves)</h3>
+        <table>
+          <thead>
+            <tr><th>Situación</th><th>Frase sugerida</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Necesidad de espacio (él)</td><td><em>“Te quiero. Necesito mi espacio ahora y volvemos a conectar a las ___:___.”</em></td></tr>
+            <tr><td>Necesidad de compañía (ella)</td><td><em>“Te quiero. Me siento ansiosa cuando no sé cuándo hablamos. ¿Podemos acordar una hora?”</em></td></tr>
+            <tr><td>Conflicto general</td><td><em>“Te quiero y necesito mi espacio / tu compañía; no son opuestos si lo planificamos.”</em></td></tr>
+            <tr><td>Antes de discutir</td><td><em>“Quiero entenderte antes de darte mi versión.”</em></td></tr>
+            <tr><td>Después de un malentendido</td><td><em>“No fue abandono / no fue control. ¿Qué necesitabas en ese momento?”</em></td></tr>
+          </tbody>
+        </table>
+
+        <h3>1.3 Frases que evitamos</h3>
+        <ul>
+          <li>“Si me amaras, estarías aquí / harías esto.”</li>
+          <li>“Siempre / nunca…”</li>
+          <li>“Estoy harta / estoy harto, ya no aguanto” (amenaza de ruptura en caliente).</li>
+          <li>“Exageras / no tiene sentido.”</li>
+          <li>Silencio prolongado sin decir cuándo volveremos a hablar.</li>
+        </ul>
+      </section>
+
+      <section id="sec-2">
+        <h2>2. Cómo hablamos cuando hay conflicto</h2>
+
+        <h3>2.1 Reglas durante discusiones normales (fuera de crisis)</h3>
+        <ol>
+          <li><strong>Sin gritos.</strong> Si alguien grita → pausa obligatoria de 20–30 minutos, separados, con hora de retorno acordada: <span class="fill">___:___</span>.</li>
+          <li><strong>Un tema a la vez.</strong> No mezclar temas (ej. mensajes no contestados + intimidad + tiempo en la misma discusión).</li>
+          <li><strong>Validación obligatoria</strong> (mínimo 30 segundos): <em>“Entiendo que te sientas ___ cuando pasa ___.”</em> — antes de dar la propia versión.</li>
+          <li><strong>No reclamos largos por chat de noche.</strong> Acordado: <em>“Esto lo hablamos en persona / videollamada.”</em></li>
+          <li><strong>DEAR MAN</strong> para pedidos concretos (ver plantilla al final de este documento).</li>
+        </ol>
+
+        <h3>2.2 Lo que evitamos (especialmente relevante con TLP)</h3>
+        <ul>
+          <li>Amenazas de ruptura en caliente.</li>
+          <li>Silencio punitivo sin aviso de retorno.</li>
+          <li>Comparaciones con otras parejas.</li>
+          <li>Invalidar emociones.</li>
+          <li>Discutir la relación durante una crisis emocional activa.</li>
+        </ul>
+
+        <h3>2.3 Reparación después de un conflicto</h3>
+        <p>Dentro de 24–48 horas (cuando ambos estén calmados):</p>
+        <ol>
+          <li>¿Qué pasó desde tu perspectiva? (2 min cada uno, sin interrumpir)</li>
+          <li>¿Qué necesitabas en ese momento?</li>
+          <li>¿Qué hacemos distinto la próxima vez?</li>
+          <li>Un gesto de conexión acordado (abrazo, mensaje, café juntos).</li>
+        </ol>
+      </section>
+
+      <section class="crisis" id="sec-3">
+        <span class="badge">Prioridad máxima</span>
+        <h2>3. Protocolo de crisis</h2>
+        <p><strong>Debe estar completo antes de intensificar la relación.</strong></p>
+
+        <h3>3.1 Señales de alerta (marcar las que aplican y agregar propias)</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="s1"><label for="s1">Llanto incontrolable + insultos o gritos sostenidos</label></li>
+          <li><input type="checkbox" id="s2"><label for="s2">Mensajes repetidos de “ya no me quieres” / “me vas a dejar”</label></li>
+          <li><input type="checkbox" id="s3"><label for="s3">Amenazas de autolesión o de daño</label></li>
+          <li><input type="checkbox" id="s4"><label for="s4">Aislamiento súbito sin responder por más de <span class="fill">&nbsp;</span> horas (fuera de lo acordado)</label></li>
+          <li><input type="checkbox" id="s5"><label for="s5">Autolesión o conductas de riesgo</label></li>
+          <li><input type="checkbox" id="s6"><label for="s6">Otra: <span class="fill fill-wide">&nbsp;</span></label></li>
+        </ul>
+
+        <h3>3.2 Contactos de emergencia</h3>
+        <table>
+          <thead>
+            <tr><th>Rol</th><th>Nombre</th><th>Teléfono</th><th>Horario / notas</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Terapeuta de ella</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td>Psiquiatra de ella</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td>Persona de confianza (ella elige)</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td>Persona de confianza (él)</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3>3.3 Cuando se activa el protocolo</h3>
+        <ol class="steps">
+          <li><strong>Detener la discusión de pareja</strong><br>No se discute la relación, culpas, ni tiempo en ese momento.</li>
+          <li><strong>Frase estándar (él)</strong>
+            <blockquote>“Te veo muy mal. No voy a discutir ahora. ¿Necesitas que llame a [terapeuta / familiar]?”</blockquote>
+          </li>
+          <li><strong>Rol de cada uno</strong>
+            <ul>
+              <li><strong>Él:</strong> Acompañar hasta que esté en manos de red de apoyo o servicios. No sustituir tratamiento profesional.</li>
+              <li><strong>Ella:</strong> Aceptar activar red de apoyo; usar habilidades aprendidas en terapia (DBT).</li>
+            </ul>
+          </li>
+          <li><strong>Límite de seguridad</strong><br>Si hay agresividad verbal sostenida o amenaza de daño, retirarse a espacios separados seguros.<br><strong>Esto no es abandono; es seguridad.</strong></li>
+          <li><strong>Después de la crisis (24–48 h, cuando esté estable)</strong>
+            <ul>
+              <li>Conversación corta de reparación, sin juicio.</li>
+              <li>Preguntas: <em>“¿Qué necesitabas?”</em> y <em>“¿Qué hacemos distinto la próxima vez?”</em></li>
+              <li>Ella informa a su terapeuta en la siguiente sesión.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3>3.4 Criterio de pausa en la reconciliación</h3>
+        <p>Si en <strong>3 meses</strong> ocurren <strong>más de 2 crisis</strong> con amenaza de autolesión o agresividad verbal grave <strong>sin uso del protocolo</strong>, se pausa el avance de fase y se revisa con:</p>
+        <ul class="checklist">
+          <li><input type="checkbox" id="p1"><label for="p1">Terapeuta de ella</label></li>
+          <li><input type="checkbox" id="p2"><label for="p2">Terapeuta de él</label></li>
+          <li><input type="checkbox" id="p3"><label for="p3">Terapia de pareja (si ya iniciada)</label></li>
+        </ul>
+      </section>
+
+      <section id="sec-4">
+        <h2>4. Calendario de tiempo: juntos y aparte</h2>
+        <p><strong>Enfoque acordado:</strong> flexibilidad con mínimos semanales y mensuales.</p>
+
+        <h3>4.1 Mínimos semanales (negociar y completar)</h3>
+        <table>
+          <thead>
+            <tr><th>Concepto</th><th>Acordado</th><th>Día / hora tentativa</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Tiempo de calidad juntos</strong> (2–3 bloques de 3–4 h, sin pantallas)</td><td><span class="fill">&nbsp;</span> bloques de <span class="fill">&nbsp;</span> h</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Check-in diario</strong> (10–15 min: llamada o mensaje buenos días/noches)</td><td>Hora preferida: <span class="fill">___:___</span></td><td>Todos los días</td></tr>
+            <tr><td><strong>Tiempo estudio</strong></td><td><span class="fill">&nbsp;</span> h por semana</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Moto</strong></td><td><span class="fill">&nbsp;</span> por semana</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Futbol</strong></td><td><span class="fill">&nbsp;</span> por semana</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Actividad compartida</strong> (restaurant / bailar / sorpresa)</td><td><span class="fill">&nbsp;</span> por semana</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Ejercicio compartido</strong> (box / correr / montaña)</td><td><span class="fill">&nbsp;</span> por semana</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Escapada juntos</strong> (viaje largo)</td><td><span class="fill">&nbsp;</span> por mes</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3>4.2 Mínimos mensuales</h3>
+        <table>
+          <thead>
+            <tr><th>Concepto</th><th>Acordado</th><th>Fecha tentativa</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Escapada juntos</strong> (montaña, naturaleza)</td><td>1</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Viaje largo en moto</strong></td><td>1 (avisar con 1–2 semanas)</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Revisión de acuerdos</strong> (30–45 min)</td><td>1</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Actividad “ella elige”</strong></td><td>1</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Actividad “él elige”</strong></td><td>1</td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3>4.3 Plan de contacto durante viajes en moto</h3>
+        <table>
+          <thead>
+            <tr><th>Viaje</th><th>Fecha</th><th>Regreso estimado</th><th>Contacto acordado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td>ej. 2 mensajes/día + llamada nocturna</td></tr>
+            <tr><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+          </tbody>
+        </table>
+        <p><strong>Contacto acordado por defecto durante viajes:</strong></p>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c1"><label for="c1">2 mensajes al día (mañana y noche)</label></li>
+          <li><input type="checkbox" id="c2"><label for="c2">1 llamada nocturna</label></li>
+          <li><input type="checkbox" id="c3"><label for="c3">Otro: <span class="fill fill-wide">&nbsp;</span></label></li>
+        </ul>
+
+        <h3>4.4 Reglas de tiempo solo</h3>
+        <ol>
+          <li>Siempre <strong>aviso + hora de regreso</strong> (ej. <em>“Vuelvo a las 22:00”</em>).</li>
+          <li>Si cambian los planes → avisar lo antes posible.</li>
+          <li>Ella practica tolerancia al malestar (con apoyo de su terapeuta) cuando él tiene bloques propios.</li>
+          <li>Él usa frase de límite con calidez: <em>“Aprecio que quieras estar conmigo; a las ___ tengo mi bloque de estudio/moto y vuelvo a conectar a las ___.”</em></li>
+        </ol>
+
+        <h3>4.5 Calendario tipo semanal (ejemplo a completar)</h3>
+        <table>
+          <thead>
+            <tr><th>Día</th><th>Bloque juntos</th><th>Bloque solos</th><th>Check-in</th><th>Notas</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lunes</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td>Martes</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td>Miércoles</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td>Jueves</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td>Viernes</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td>Sábado</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td>Domingo</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="sec-5">
+        <h2>5. Acuerdos de intimidad y afecto físico</h2>
+        <p><strong>Abordar antes de oficializar la relación.</strong> Completar en sesión dedicada.</p>
+
+        <h3>5.1 Conversación honesta sobre deseo (completar juntos)</h3>
+        <table>
+          <thead>
+            <tr><th>Pregunta</th><th>Ella</th><th>Él</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>¿Cómo sientes la atracción física hoy (1–10)?</td><td><span class="fill">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td>¿La medicación afecta tu deseo/libido? (consultar con psiquiatra)</td><td>Sí / No / No sé</td><td>N/A</td></tr>
+            <tr><td>¿Hubo presión, rechazo o culpa alrededor del sexo?</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td>¿Qué te hace sentir deseado/a?</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td>¿Qué te hace sentir presión?</td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3>5.2 Acuerdo sexual explícito</h3>
+        <table>
+          <thead>
+            <tr><th>Tema</th><th>Acuerdo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Frecuencia deseada</strong> (rango realista, revisable)</td><td><span class="fill">&nbsp;</span> a <span class="fill">&nbsp;</span> veces por semana</td></tr>
+            <tr><td><strong>Iniciativa</strong></td><td>
+              <ul class="checklist" style="margin:0">
+                <li><input type="checkbox" id="i1"><label for="i1">Alternamos</label></li>
+                <li><input type="checkbox" id="i2"><label for="i2">Señal acordada: <span class="fill fill-wide">&nbsp;</span></label></li>
+              </ul>
+            </td></tr>
+            <tr><td><strong>Cuando uno dice “hoy no”</strong></td><td>Sin interrogatorio. Alternativa de conexión: <span class="fill fill-wide">&nbsp;</span></td></tr>
+            <tr><td><strong>Presión</strong></td><td>Cero comentarios de rechazo en el momento (“me haces sentir feo/a”). Eso se habla otro día, con calma.</td></tr>
+            <tr><td><strong>Contexto</strong></td><td>No usar la intimidad para resolver conflictos pendientes.</td></tr>
+            <tr><td><strong>Revisión</strong></td><td>Revisar en <span class="fill">&nbsp;</span> semanas</td></tr>
+          </tbody>
+        </table>
+
+        <h3>5.3 Si la brecha de deseo es grande</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d1"><label for="d1">Consultar con psiquiatra de ella sobre efectos de medicación en libido.</label></li>
+          <li><input type="checkbox" id="d2"><label for="d2">Terapia de pareja con enfoque en intimidad.</label></li>
+          <li><input type="checkbox" id="d3"><label for="d3">Ajustar expectativas temporalmente sin culpa.</label></li>
+        </ul>
+      </section>
+
+      <section id="sec-6">
+        <h2>6. Diferencias y actividades</h2>
+
+        <h3>6.1 Zona común (invertir aquí)</h3>
+        <ul>
+          <li>Box</li>
+          <li>Correr</li>
+          <li>Montaña / naturaleza / neblina</li>
+          <li>Otra: <span class="fill fill-wide">&nbsp;</span></li>
+        </ul>
+
+        <h3>6.2 Zona de diferencia (no forzar)</h3>
+        <table>
+          <thead>
+            <tr><th>Tema</th><th>Acuerdo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Cine / series</strong></td><td>
+              <ul class="checklist" style="margin:0">
+                <li><input type="checkbox" id="z1"><label for="z1">Alternamos sin burla</label></li>
+                <li><input type="checkbox" id="z2"><label for="z2">Tiempo separado</label></li>
+                <li><input type="checkbox" id="z3"><label for="z3">Otro: <span class="fill fill-wide">&nbsp;</span></label></li>
+              </ul>
+            </td></tr>
+            <tr><td><strong>Intereses opuestos</strong> (ciencia ficción vs románticas; moto solitaria vs no estar sola)</td><td>Curiosidad ligera, no conversión mutua.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="sec-7">
+        <h2>7. Control y autonomía</h2>
+        <ol>
+          <li><strong>No rastreo</strong> de ubicación salvo emergencia real acordada.</li>
+          <li><strong>Ventana de respuesta</strong> en horario laboral: responder en menos de <span class="fill">&nbsp;</span> horas (si no está en reunión/moto/estudio).</li>
+          <li><strong>Planes individuales:</strong> cada uno puede tener planes sin el otro. Requiere <strong>comunicación</strong>, no <strong>permiso</strong>.</li>
+          <li>Si ella siente ansiedad cuando él tiene planes → ella usa habilidades (terapia); él mantiene el límite con calidez.</li>
+          <li>Si él siente control → señalar en el momento con DEAR MAN, no acumular.</li>
+        </ol>
+      </section>
+
+      <section id="sec-8">
+        <h2>8. Fases de reconciliación</h2>
+        <table>
+          <thead>
+            <tr><th>Fase</th><th>Duración sugerida</th><th>Criterios para avanzar</th><th>Estado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Conversación con reglas</strong></td><td>4–8 semanas</td><td>Protocolo de crisis escrito; 0 crisis graves; sin gritos</td><td><input type="checkbox"> En curso</td></tr>
+            <tr><td><strong>2. Citas estructuradas</strong></td><td>2–3 meses</td><td>Mínimos cumplidos; 1 revisión; confianza básica</td><td><input type="checkbox"> Pendiente</td></tr>
+            <tr><td><strong>3. Intimidad acordada</strong></td><td>Cuando ambos digan sí</td><td>Conversación honesta; frecuencia y límites claros</td><td><input type="checkbox"> Pendiente</td></tr>
+            <tr><td><strong>4. Oficializar relación</strong></td><td>Tras fase 3 estable</td><td>Acuerdos funcionando 6–8 semanas</td><td><input type="checkbox"> Pendiente</td></tr>
+            <tr><td><strong>5. Convivencia</strong> (opcional)</td><td>Solo si fases anteriores sólidas</td><td>Terapia de pareja activa; plan de convivencia</td><td><input type="checkbox"> Pendiente</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Regla de oro:</strong> cualquiera puede decir <em>“Necesito frenar una fase”</em> sin culpa.</p>
+      </section>
+
+      <section id="sec-9">
+        <h2>9. Terapia de pareja</h2>
+        <ul class="checklist">
+          <li><input type="checkbox" id="t1"><label for="t1">Terapia individual continua (ambos)</label></li>
+          <li><input type="checkbox" id="t2"><label for="t2">Terapia de pareja iniciada antes de convivir</label></li>
+        </ul>
+        <p>Nombre del terapeuta de pareja: <span class="fill fill-wide">&nbsp;</span></p>
+        <p>Frecuencia: <span class="fill fill-wide">&nbsp;</span></p>
+      </section>
+
+      <section id="sec-10">
+        <h2>10. Revisión periódica</h2>
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>¿Qué funcionó?</th><th>¿Qué ajustar?</th><th>Firmas</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="fill">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td><span class="fill">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+            <tr><td><span class="fill">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill fill-wide">&nbsp;</span></td><td><span class="fill">&nbsp;</span></td></tr>
+          </tbody>
+        </table>
+        <p><strong>Próxima revisión obligatoria:</strong> <span class="fill fill-wide">&nbsp;</span></p>
+      </section>
+
+      <section id="anexo-a">
+        <h2>Anexo A — Plantilla DEAR MAN</h2>
+        <p><strong>Para:</strong> <span class="fill fill-wide">&nbsp;</span></p>
+        <p><strong>Tema:</strong> <span class="fill fill-wide">&nbsp;</span></p>
+        <ul>
+          <li><strong>D</strong>escribe (hecho sin juicio): <span class="fill fill-wide">&nbsp;</span></li>
+          <li><strong>E</strong>xpresa (cómo te afecta): <span class="fill fill-wide">&nbsp;</span></li>
+          <li><strong>A</strong>firma (lo que necesitas): <span class="fill fill-wide">&nbsp;</span></li>
+          <li><strong>R</strong>efuerza (por qué ayuda a la relación): <span class="fill fill-wide">&nbsp;</span></li>
+        </ul>
+      </section>
+
+      <section id="anexo-b">
+        <h2>Anexo B — Riesgos a monitorear</h2>
+        <ul>
+          <li>Reconciliación por culpa (distinguir amor de otros sentimientos).</li>
+          <li>Recaída en dinámica control / abandono sin protocolo.</li>
+          <li>Saltarse fases por nostalgia de los 5 años juntos.</li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>Documento de acuerdo mutuo revisable. No sustituye asesoría profesional.</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
